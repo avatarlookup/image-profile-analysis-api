@@ -1,8 +1,11 @@
-# nodejs
+# Node.js example
 
-From the repository root:
+Node.js 18+ (built-in `fetch`), no dependencies.
 
-    export AVATARLOOKUP_API_KEY="YOUR_API_KEY"
-    node nodejs/image_profile.js
+```sh
+export AVATARLOOKUP_API_KEY=YOUR_API_KEY
+MODE=image node client.js
+```
 
-See [the main README](../../README.md) for request and response details.
+`MODE` is one of `image`. Optional environment variables: SERVICE_TYPE, IDENTIFIER, IDENTIFIERS, FILE, COUNTRY, TASK_ID, API_BASE_URL.
+Keep the key on a trusted server and never commit it.

@@ -1,8 +1,11 @@
-# csharp
+# C# example
 
-From the repository root:
+.NET 8 SDK.
 
-    export AVATARLOOKUP_API_KEY="YOUR_API_KEY"
-    dotnet run
+```sh
+export AVATARLOOKUP_API_KEY=YOUR_API_KEY
+MODE=image dotnet run
+```
 
-See [the main README](../../README.md) for request and response details.
+`MODE` is one of `image`. Optional environment variables: SERVICE_TYPE, IDENTIFIER, IDENTIFIERS, FILE, COUNTRY, TASK_ID, API_BASE_URL.
+Keep the key on a trusted server and never commit it.

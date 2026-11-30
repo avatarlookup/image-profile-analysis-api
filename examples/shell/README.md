@@ -1,8 +1,11 @@
-# shell
+# Shell / curl example
 
-From the repository root:
+`bash`, `curl` and `jq`.
 
-    export AVATARLOOKUP_API_KEY="YOUR_API_KEY"
-    ./examples/shell/image_profile.sh
+```sh
+export AVATARLOOKUP_API_KEY=YOUR_API_KEY
+MODE=image ./client.sh
+```
 
-See [the main README](../../README.md) for request and response details.
+`MODE` is one of `image`. Optional environment variables: SERVICE_TYPE, IDENTIFIER, IDENTIFIERS, FILE, COUNTRY, TASK_ID, API_BASE_URL.
+Keep the key on a trusted server and never commit it.

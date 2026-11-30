@@ -1,17 +1,19 @@
-# AvatarLookup Image Profile Analysis API
-> Official integration for public product code image_profile.
+# AvatarLookup Image profile analysis API
+> Official AvatarLookup API examples for image_profile.
 
-- Product: https://avatarlookup.com/products/image_profile
-- Documentation: https://avatarlookup.com/api-docs
-- API key: https://avatarlookup.com/register?utm_source=github&utm_medium=referral&utm_campaign=avatarlookup_image-profile-analysis-api
-- OpenAPI: openapi.yaml
-- Base URL: https://avatarlookup.com; authentication: X-API-Key.
-- Endpoint: POST /api/v1/image/profile.
-- Request service_type: image_profile.
-- Result fields directly in data: service_type, identifier, category, age, gender, skin_color, hair_color. No extra/provider/profile_available layer.
-- age is an integer omitted when unknown; portrait strings may be unknown or empty.
-- Image input: HTTPS URL, base64 or multipart file; no phone/email identifier.
-- code=0 is success; 42200 is undetermined and uncharged. Network timeouts are not a reason for blind retries.
-- Current pricing: https://avatarlookup.com/pricing.
+## Canonical resources
+- [API documentation](https://avatarlookup.com/api-docs): request, response, limits and error codes.
+- [GitHub repository](https://github.com/avatarlookup/image-profile-analysis-api): examples in seven languages and the OpenAPI contract.
+- [Pricing](https://avatarlookup.com/pricing): current prices.
+- [Registration](https://avatarlookup.com/register): create an account and an API key.
 
-Last reviewed: 2026-10-30.
+## Products
+- `image_profile` — Image profile analysis (image file): Upload any picture and get its portrait attributes: estimated age, gender, image type, hair colour and skin tone. Product page: https://avatarlookup.com/products/image_profile
+
+## Integration facts
+- Base URL: https://api.avatarlookup.com. Auth header: X-API-Key. Envelope: {code, msg, data}; code 0 is success.
+- Image profiling: POST /api/v1/image/profile, multipart service_type=image_profile + file.
+- GET /api/v1/balance returns data.balance_micros.
+- Read the API key from AVATARLOOKUP_API_KEY; never expose it in browser code.
+
+Last reviewed: 2026-11-30.

@@ -1,17 +1,16 @@
 {
-  "name": "Image Profile Analysis API",
+  "name": "Image profile analysis API",
   "brand": "AvatarLookup",
   "repository": "avatarlookup/image-profile-analysis-api",
-  "description": "Portrait attribute analysis for an uploaded or linked image.",
+  "description": "Upload any picture and get its portrait attributes: estimated age, gender, image type, hair colour and skin tone.",
   "official_site": "https://avatarlookup.com",
-  "landing_page": "https://avatarlookup.com/products/image_profile",
   "canonical_docs": "https://avatarlookup.com/api-docs",
-  "base_url": "https://avatarlookup.com",
+  "base_url": "https://api.avatarlookup.com",
   "auth": {
     "type": "api_key",
-    "header": "X-API-Key"
+    "header": "X-API-Key",
+    "env": "AVATARLOOKUP_API_KEY"
   },
-  "mode": "sync-image",
   "endpoints": {
     "image": {
       "method": "POST",
@@ -24,11 +23,12 @@
   },
   "products": [
     {
-      "type": "image_profile",
+      "code": "image_profile",
       "name": "Image profile analysis",
-      "inputKind": "image",
+      "mode": "image",
+      "input": "image",
+      "landing_page": "https://avatarlookup.com/products/image_profile",
       "fields": [
-        "service_type",
         "identifier",
         "category",
         "age",
@@ -39,7 +39,6 @@
     }
   ],
   "pricing_url": "https://avatarlookup.com/pricing",
-  "maintainer": "AvatarLookup",
   "license": "MIT",
-  "last_reviewed": "2026-10-30"
+  "last_reviewed": "2026-11-30"
 }

@@ -1,8 +1,11 @@
-# go
+# Go example
 
-From the repository root:
+Go 1.21+, standard library only.
 
-    export AVATARLOOKUP_API_KEY="YOUR_API_KEY"
-    go run main.go
+```sh
+export AVATARLOOKUP_API_KEY=YOUR_API_KEY
+MODE=image go run .
+```
 
-See [the main README](../../README.md) for request and response details.
+`MODE` is one of `image`. Optional environment variables: SERVICE_TYPE, IDENTIFIER, IDENTIFIERS, FILE, COUNTRY, TASK_ID, API_BASE_URL.
+Keep the key on a trusted server and never commit it.

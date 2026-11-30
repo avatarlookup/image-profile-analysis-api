@@ -1,51 +1,57 @@
 openapi: 3.0.3
 info:
-  title: Image Profile Analysis API
-  version: 1.1.0
-  description: Portrait attribute analysis for an uploaded or linked image.
+  title: AvatarLookup Image profile analysis API
+  version: '2026-11-30'
+  description: Official AvatarLookup contract for image_profile.
   contact:
-    name: AvatarLookup
-    url: https://avatarlookup.com/products/image_profile
-  license:
-    name: MIT
-    url: https://opensource.org/license/mit
-externalDocs:
-  description: AvatarLookup API documentation
-  url: https://avatarlookup.com/api-docs
+    url: https://avatarlookup.com/api-docs
 servers:
-- url: https://avatarlookup.com
+- url: https://api.avatarlookup.com
 security:
-- ApiKeyAuth: []
+- apiKey: []
+x-products:
+- code: image_profile
+  name: Image profile analysis
+  mode: image
+  input: image
+  landing_page: https://avatarlookup.com/products/image_profile
+  fields:
+  - identifier
+  - category
+  - age
+  - gender
+  - skin_color
+  - hair_color
 paths:
+  /api/v1/balance:
+    get:
+      operationId: getBalance
+      summary: Read the balance in USD micros
+      responses:
+        '200':
+          description: Balance
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Balance'
+        '401': &id001
+          description: Missing or invalid API key (40100)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /api/v1/image/profile:
     post:
-      summary: Analyze one supplied image
+      operationId: imageProfile
+      summary: Portrait attributes from an uploaded image
       requestBody:
         required: true
         content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                service_type:
-                  type: string
-                  enum:
-                  - image_profile
-                image_url:
-                  type: string
-                  format: uri
-                  description: Public HTTPS URL using a domain name.
-                image_b64:
-                  type: string
-              anyOf:
-              - required:
-                - image_url
-              - required:
-                - image_b64
           multipart/form-data:
             schema:
               type: object
               required:
+              - service_type
               - file
               properties:
                 service_type:
@@ -55,63 +61,47 @@ paths:
                 file:
                   type: string
                   format: binary
-                  description: JPEG, PNG, WebP or GIF; at most 2 MiB.
       responses:
         '200':
-          description: Image-derived portrait attributes, directly in data.
+          description: Portrait attributes
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SingleEnvelope'
-        '400':
-          description: Invalid image, fields or input shape.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-        '401':
-          description: Invalid key.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-        '402':
-          description: Insufficient balance.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
+                $ref: '#/components/schemas/CheckResult'
         '422':
-          description: Undetermined; not charged.
+          description: Undetermined (42200), not charged
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '400':
+          description: Invalid request (40000, 40001, 40002)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401': *id001
+        '402':
+          description: Insufficient balance (40200)
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
         '429':
-          description: Concurrency limit.
+          description: Rate or concurrency limit (42900, 42901)
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
         '503':
-          description: Maintenance.
+          description: At capacity or maintenance (50303, 50300)
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /api/v1/balance:
-    get:
-      summary: Read balance
-      responses:
-        '200':
-          description: Current balance in USD micros.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BalanceEnvelope'
 components:
   securitySchemes:
-    ApiKeyAuth:
+    apiKey:
       type: apiKey
       in: header
       name: X-API-Key
@@ -124,75 +114,56 @@ components:
       properties:
         code:
           type: integer
-          description: Non-zero API error code.
         msg:
           type: string
-      description: An HTTP/API error is not a determined negative result.
-    BalanceEnvelope:
+        data:
+          nullable: true
+    Balance:
       type: object
-      required:
-      - code
-      - msg
-      - data
       properties:
         code:
           type: integer
-          enum:
-          - 0
         msg:
           type: string
         data:
           type: object
-          required:
-          - balance_micros
           properties:
             balance_micros:
               type: integer
               format: int64
-              description: USD micros; 1,000,000 equals USD 1.
     CheckResult:
       type: object
-      required:
-      - service_type
-      - identifier
-      - category
-      - gender
-      - skin_color
-      - hair_color
-      properties:
-        service_type:
-          type: string
-          enum:
-          - image_profile
-        identifier:
-          type: string
-        category:
-          type: string
-          description: Image-derived estimate; unknown/empty is not a verified personal fact.
-        age:
-          type: integer
-          description: Image-derived age estimate. Omitted when undetermined; no fabricated zero placeholder.
-        gender:
-          type: string
-          description: Image-derived estimate; unknown/empty is not a verified personal fact.
-        skin_color:
-          type: string
-          description: Image-derived estimate; unknown/empty is not a verified personal fact.
-        hair_color:
-          type: string
-          description: Image-derived estimate; unknown/empty is not a verified personal fact.
-    SingleEnvelope:
-      type: object
-      required:
-      - code
-      - msg
-      - data
       properties:
         code:
           type: integer
-          enum:
-          - 0
+          example: 0
         msg:
           type: string
         data:
-          $ref: '#/components/schemas/CheckResult'
+          type: object
+          properties:
+            service_type:
+              type: string
+            identifier:
+              type: string
+              description: Fingerprint of the submitted picture, derived from its content. The same picture always
+                yields the same value.
+            category:
+              type: string
+              description: 'What the picture is: individual portrait, group photo, game avatar, cartoon avatar,
+                landscape, pet avatar or object. unknown when no portrait could be produced.'
+            age:
+              type: integer
+              description: Estimated age as an integer, accurate to about 3 years and clamped to 0-80. Omitted when
+                it could not be estimated (for example when no gender was determined).
+            gender:
+              type: string
+              description: male, female or unknown.
+            skin_color:
+              type: string
+              description: Descriptive skin tone, for example white, east_asian or hispanic. Treat it as an open
+                set; unknown when not determined.
+            hair_color:
+              type: string
+              description: Descriptive hair colour, for example black, brown, blond or gray white. Treat it as an
+                open set; unknown when not determined.
