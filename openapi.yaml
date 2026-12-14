@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: AvatarLookup Image profile analysis API
-  version: '2026-11-30'
+  version: '2026-12-14'
   description: Official AvatarLookup contract for image_profile.
   contact:
     url: https://avatarlookup.com/api-docs
@@ -154,7 +154,7 @@ components:
                 landscape, pet avatar or object. unknown when no portrait could be produced.'
             age:
               type: integer
-              description: Estimated age as an integer, accurate to about 3 years and clamped to 0-80. Omitted when
+              description: Estimated age as an integer, in the range 0-80. Omitted when
                 it could not be estimated (for example when no gender was determined).
             gender:
               type: string

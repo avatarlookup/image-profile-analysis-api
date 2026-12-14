@@ -1,12 +1,16 @@
 # Image profile analysis API | AvatarLookup
 
-Upload any picture and get its portrait attributes: estimated age, gender, image type, hair colour and skin tone. This is the official AvatarLookup example repository for synchronous image uploads, with runnable clients in seven languages.
+Upload a picture to estimate portrait attributes, including image type and age when available. This is the official AvatarLookup example repository for synchronous image uploads, with runnable clients in seven languages.
 
 - **API documentation:** https://avatarlookup.com/api-docs
 - **API base URL:** `https://api.avatarlookup.com`
 - **Authentication:** `X-API-Key` header
 - **Get an API key:** https://avatarlookup.com/register?utm_source=github&utm_medium=referral&utm_campaign=avatarlookup_image-profile-analysis-api
 - **Pricing:** https://avatarlookup.com/pricing
+
+Send `service_type=image_profile` and `file` as multipart data to `POST /api/v1/image/profile`. The returned `data.identifier` is an image fingerprint. It cannot establish who owns an account.
+
+Portrait estimates describe the image. They cannot verify a person’s identity or age.
 
 ## Products in this repository
 
@@ -16,7 +20,7 @@ Upload any picture and get its portrait attributes: estimated age, gender, image
 
 ## Image profile analysis (`image_profile`)
 
-Upload any picture and get its portrait attributes: estimated age, gender, image type, hair colour and skin tone.
+Upload a picture to estimate portrait attributes, including image type and age when available.
 
 ### Single check — `POST /api/v1/image/profile`
 
@@ -49,7 +53,7 @@ curl -X POST "https://api.avatarlookup.com/api/v1/image/profile" \
 |---|---|---|
 | `identifier` | string | Fingerprint of the submitted picture, derived from its content. The same picture always yields the same value. |
 | `category` | string | What the picture is: individual portrait, group photo, game avatar, cartoon avatar, landscape, pet avatar or object. unknown when no portrait could be produced. |
-| `age` | integer | Estimated age as an integer, accurate to about 3 years and clamped to 0-80. Omitted when it could not be estimated (for example when no gender was determined). |
+| `age` | integer | Estimated age as an integer, in the range 0-80. Omitted when it could not be estimated (for example when no gender was determined). |
 | `gender` | string | male, female or unknown. |
 | `skin_color` | string | Descriptive skin tone, for example white, east_asian or hispanic. Treat it as an open set; unknown when not determined. |
 | `hair_color` | string | Descriptive hair colour, for example black, brown, blond or gray white. Treat it as an open set; unknown when not determined. |
@@ -111,4 +115,4 @@ Process only identifiers you are authorized to check and follow applicable priva
 
 ---
 
-*Last reviewed: 2026-11-30 · Maintained by AvatarLookup.*
+*Last reviewed: 2026-12-14 · Maintained by AvatarLookup.*

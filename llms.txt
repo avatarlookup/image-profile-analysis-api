@@ -8,12 +8,13 @@
 - [Registration](https://avatarlookup.com/register): create an account and an API key.
 
 ## Products
-- `image_profile` — Image profile analysis (image file): Upload any picture and get its portrait attributes: estimated age, gender, image type, hair colour and skin tone. Product page: https://avatarlookup.com/products/image_profile
+- `image_profile` — Image profile analysis (image file): Upload a picture to estimate portrait attributes, including image type and age when available. Product page: https://avatarlookup.com/products/image_profile
 
 ## Integration facts
+- Send `service_type=image_profile` and `file` as multipart data to `POST /api/v1/image/profile`. The returned `data.identifier` is an image fingerprint. It cannot establish who owns an account.
 - Base URL: https://api.avatarlookup.com. Auth header: X-API-Key. Envelope: {code, msg, data}; code 0 is success.
 - Image profiling: POST /api/v1/image/profile, multipart service_type=image_profile + file.
 - GET /api/v1/balance returns data.balance_micros.
 - Read the API key from AVATARLOOKUP_API_KEY; never expose it in browser code.
 
-Last reviewed: 2026-11-30.
+Last reviewed: 2026-12-14.

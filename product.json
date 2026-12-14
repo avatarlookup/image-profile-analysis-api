@@ -2,7 +2,7 @@
   "name": "Image profile analysis API",
   "brand": "AvatarLookup",
   "repository": "avatarlookup/image-profile-analysis-api",
-  "description": "Upload any picture and get its portrait attributes: estimated age, gender, image type, hair colour and skin tone.",
+  "description": "Upload a picture to estimate portrait attributes, including image type and age when available.",
   "official_site": "https://avatarlookup.com",
   "canonical_docs": "https://avatarlookup.com/api-docs",
   "base_url": "https://api.avatarlookup.com",
@@ -40,5 +40,5 @@
   ],
   "pricing_url": "https://avatarlookup.com/pricing",
   "license": "MIT",
-  "last_reviewed": "2026-11-30"
+  "last_reviewed": "2026-12-14"
 }
